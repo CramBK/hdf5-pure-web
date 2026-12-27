@@ -1,0 +1,48 @@
+# Step 2 of 2: apply labels and the summary comment after groma-analyze.yml finished.
+# Runs from the default branch with a write token and the trusted .github/groma.toml.
+# It only reads facts from the uploaded analysis and recomputes everything else,
+# and it rejects analyses that were not produced for the triggering commit.
+name: groma publish
+
+on:
+  # Safe here: no pull request code is checked out or run, the artifact stays outside
+  # the workspace, and --expected-head binds it to the commit GitHub reports.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [groma analyze]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: groma-publish-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish labels and summary comment
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read # download the artifact from the analyze run
+      contents: read
+      issues: write # create missing labels in the repository
+      pull-requests: write # set labels and the summary comment on the pull request
+    steps:
+      # Only the trusted config is needed from the default branch.
+      - name: Checkout config
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/groma.toml
+          sparse-checkout-cone-mode: false
+
+      - name: Publish labels and summary with groma
+        uses: CramBL/groma-action@f4d52064e1b6de54b5ff18ed49a69c710b4899dc # v1.0.1
+        with:
+          command: publish
+          # Runs from the default branch, so a pull request that bumps `groma` is still
+          # published by the old version. It rejects analyses with a newer schema.
+          version: "0.8.2"

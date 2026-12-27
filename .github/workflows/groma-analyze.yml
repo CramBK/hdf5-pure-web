@@ -1,0 +1,39 @@
+# Step 1 of 2: analyze pull requests, including those from forks.
+# Runs with a read-only token and uploads the analysis for groma-publish.yml.
+# Pair it with groma-publish.yml. `groma` never executes code from the pull request.
+name: groma analyze
+
+on:
+  pull_request:
+    # `edited` re-runs when a pull request is retargeted, for example after the
+    # parent of a stacked pull request merges. `stacked` fires when a pull
+    # request joins a GitHub stack.
+    types: [opened, synchronize, reopened, edited, stacked]
+
+permissions: {}
+
+concurrency:
+  group: groma-analyze-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze pull request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Analyze pull request with groma
+        uses: CramBL/groma-action@f4d52064e1b6de54b5ff18ed49a69c710b4899dc # v1.0.1
+        with:
+          command: analyze
+          # Keep in step with the publish workflow, which runs from the default branch.
+          version: "0.8.2"
