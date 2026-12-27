@@ -1,0 +1,18 @@
+# `groma` configuration. Only keys that differ from the defaults need to be listed.
+# See https://github.com/CramBL/groma#configuration for every key.
+schema_version = 1
+
+# This list replaces the default tooling paths, so it restates the defaults this repository uses.
+# These files drive builds, checks and container images, and never ship in the viewer.
+[paths]
+tooling = [
+  "scripts/**",
+  "justfile",
+  "**/*.just",
+  ".gitignore",
+  "rust-toolchain.toml",
+  ".vale/**",
+  ".vale.ini",
+  "Containerfile",
+  ".containerignore",
+]
