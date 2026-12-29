@@ -14,7 +14,7 @@ A client-side HDF5 viewer like [myHDF5](https://myhdf5.hdfgroup.org/), built on
 
 - Files stay in the browser. The viewer reads only the parts of a file it needs, so large files
   don't have to fit in memory.
-- The engine can be switched between the latest `hdf5-pure` release on crates.io and its `main`
+- The engine can be switched between the latest `hdf5-pure` release on crates.io and its `master`
   branch while a file is open.
 
 ## Development
@@ -41,8 +41,8 @@ just dev              # serve on http://localhost:5173
 | `just prose` | Run Vale on the lines and commit messages added since `origin/trunk` |
 | `just zizmor` | Lint the GitHub workflows with `zizmor` |
 | `just python` | Run ruff and pytest on `scripts/python` |
-| `just update-hdf5-pure` | Move the pinned `hdf5-pure` release and main commit in `Cargo.lock` to the newest |
-| `just engine-local` | Build the `main` engine from your `../hdf5-pure` checkout |
+| `just update-hdf5-pure` | Move the pinned `hdf5-pure` release and master commit in `Cargo.lock` to the newest |
+| `just engine-local` | Build the `master` engine from your `../hdf5-pure` checkout |
 
 Set `HDF5_PURE_DIR` to point `just engine-local` at a checkout other than `../hdf5-pure`.
 
@@ -64,20 +64,20 @@ ranges from it as they're needed.
 `crates/sample-file` writes the sample file that the Rust tests, the Playwright tests and the
 "Try a sample file" button use.
 
-The `next` feature, with `--no-default-features`, builds the engine against `hdf5-pure` main.
+The `next` feature, with `--no-default-features`, builds the engine against `hdf5-pure` master.
 `crates/hdf5-pure-wasm/src/compat.rs` holds the API differences between that and the latest
 release.
 
 ## Deployment
 
 `Cargo.lock` pins both `hdf5-pure` versions the site ships: the crates.io release and a commit on
-main. CI builds and tests exactly those, and its `deploy` job publishes the site to GitHub Pages
+master. CI builds and tests exactly those, and its `deploy` job publishes the site to GitHub Pages
 after every green run on `trunk`. A failed run leaves the last good site in place.
 
 `.github/workflows/update-hdf5-pure.yml` runs on the `hdf5-pure-push` and `hdf5-pure-release`
 dispatches that `hdf5-pure` sends, and daily. It runs `just update-hdf5-pure` and opens a pull
 request from a GitHub App, which merges itself once `ci-ci-guard` passes. A pull request that stays
-red means `hdf5-pure` main broke the engine and `compat.rs` needs to catch up. The App's Client ID
+red means `hdf5-pure` master broke the engine and `compat.rs` needs to catch up. The App's Client ID
 and private key live in the `BOT_CLIENT_ID` variable and the `BOT_PRIVATE_KEY` secret.
 
 ## License

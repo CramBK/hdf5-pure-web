@@ -171,7 +171,7 @@ fn children(path: &str, group: &Group) -> Result<Vec<Entity>, String> {
 
 type AttrResult<M> = Result<M, hdf5_pure::Error>;
 
-/// Generic over the map type: the release returns a `HashMap`, main a `BTreeMap`.
+/// Generic over the map type: the release returns a `HashMap`, master a `BTreeMap`.
 fn attributes<T, V>(types: AttrResult<T>, values: AttrResult<V>) -> Vec<Attribute>
 where
     T: IntoIterator<Item = (String, Datatype)> + Default,
