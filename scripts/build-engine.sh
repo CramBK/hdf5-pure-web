@@ -10,7 +10,7 @@ source="${2:-}"
 out="public/engines/$channel"
 manifest="public/engines/manifest.json"
 wasm="target/wasm32-unknown-unknown/release/hdf5_pure_wasm.wasm"
-git_url="https://github.com/CramBL/hdf5-pure"
+git_url="https://github.com/hdf5-pure/hdf5-pure"
 
 cargo_args=(build -p hdf5-pure-wasm --release --target wasm32-unknown-unknown)
 metadata_args=(--format-version 1 --all-features)
