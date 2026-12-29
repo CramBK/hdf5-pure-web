@@ -28,7 +28,7 @@ export function engineLabel(meta: EngineMeta, behind?: number): string {
   return `${label} (${behind} commit${behind === 1 ? '' : 's'} behind)`;
 }
 
-const COMPARE_API = 'https://api.github.com/repos/CramBL/hdf5-pure/compare';
+const COMPARE_API = 'https://api.github.com/repos/CramBK/hdf5-pure/compare';
 
 // Cached per session to stay well under GitHub's unauthenticated rate limit.
 export async function fetchCommitsBehind(sha: string): Promise<number | undefined> {
