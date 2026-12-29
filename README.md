@@ -9,7 +9,7 @@
 <h3 align="center">👉 <a href="https://hdf5-pure.github.io/hdf5-pure-web/">Open the viewer in your browser</a> 👈</h3>
 
 A client-side HDF5 viewer like [myHDF5](https://myhdf5.hdfgroup.org/), built on
-[`hdf5-pure`](https://github.com/CramBL/hdf5-pure) compiled to WebAssembly and
+[`hdf5-pure`](https://github.com/CramBK/hdf5-pure) compiled to WebAssembly and
 [H5Web](https://github.com/silx-kit/h5web).
 
 - Files stay in the browser. The viewer reads only the parts of a file it needs, so large files
