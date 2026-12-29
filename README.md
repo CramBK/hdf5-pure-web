@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h3 align="center">👉 <a href="https://crambl.github.io/hdf5-pure-web/">Open the viewer in your browser</a> 👈</h3>
+<h3 align="center">👉 <a href="https://hdf5-pure.github.io/hdf5-pure-web/">Open the viewer in your browser</a> 👈</h3>
 
 A client-side HDF5 viewer like [myHDF5](https://myhdf5.hdfgroup.org/), built on
 [`hdf5-pure`](https://github.com/CramBL/hdf5-pure) compiled to WebAssembly and
