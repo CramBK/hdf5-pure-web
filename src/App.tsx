@@ -16,7 +16,7 @@ import {
 } from './engines';
 import { Hdf5PureProvider } from './provider/Hdf5PureProvider';
 
-const REPO_URL = 'https://github.com/CramBL/hdf5-pure-web';
+const REPO_URL = 'https://github.com/hdf5-pure/hdf5-pure-web';
 const HDF5_PURE_URL = 'https://github.com/CramBL/hdf5-pure';
 
 export function App() {
