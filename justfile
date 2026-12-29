@@ -50,7 +50,7 @@ engine-local: image
 
 # Move the pinned hdf5-pure release and main commit in Cargo.lock to the newest
 update-hdf5-pure: image
-    {{ run }} cargo update -p https://github.com/rust-lang/crates.io-index#hdf5-pure -p https://github.com/CramBL/hdf5-pure#hdf5-pure
+    {{ run }} cargo update -p https://github.com/rust-lang/crates.io-index#hdf5-pure -p https://github.com/hdf5-pure/hdf5-pure#hdf5-pure
 
 # Everything CI checks, in order
 ci: install check test engines sample e2e
