@@ -2,7 +2,7 @@ name: Update hdf5-pure
 
 # Opens a pull request moving the hdf5-pure pins in Cargo.lock, which merges itself once CI passes.
 on:
-  # Sent by hdf5-pure on pushes to main and after each release.
+  # Sent by hdf5-pure on pushes to master and after each release.
   repository_dispatch:
     types: [hdf5-pure-push, hdf5-pure-release]
   # Catches a missed dispatch.
@@ -58,11 +58,11 @@ jobs:
             echo "Cargo.lock already pins the newest hdf5-pure"
             exit 0
           fi
-          read -r release main < <(just x cargo metadata --locked --format-version 1 --all-features | jq -rj '
+          read -r release master < <(just x cargo metadata --locked --format-version 1 --all-features | jq -rj '
             [.packages[] | select(.name == "hdf5-pure")]
             | (.[] | select(.source | startswith("registry+")) | .version + " "),
               (.[] | select(.source | startswith("git+")) | .source | sub(".*#"; "") | .[0:7] + "\n")')
-          title="Update hdf5-pure to $release and main to $main"
+          title="Update hdf5-pure to $release and master to $master"
 
           id="$(gh api "/users/$BOT" --jq .id)"
           git -c user.name="$BOT" -c user.email="$id+$BOT@users.noreply.github.com" \

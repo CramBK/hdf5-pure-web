@@ -24,14 +24,14 @@ export function App() {
   const [channel, setChannel] = useState<EngineChannel>('release');
   const [manifest, setManifest] = useState<EngineManifest>({});
   const [error, setError] = useState<string>();
-  const [mainBehind, setMainBehind] = useState<number>();
+  const [masterBehind, setMasterBehind] = useState<number>();
 
   useEffect(() => {
     fetchEngineManifest()
       .then((m) => {
         setManifest(m);
-        if (!m.release && m.main) setChannel('main');
-        if (m.main) void fetchCommitsBehind(m.main.sha).then(setMainBehind);
+        if (!m.release && m.master) setChannel('master');
+        if (m.master) void fetchCommitsBehind(m.master.sha).then(setMasterBehind);
       })
       .catch((err: unknown) => setError(`No WASM engines found: ${String(err)}`));
   }, []);
@@ -55,7 +55,7 @@ export function App() {
 
   const engine = manifest[channel];
   const label = (meta: EngineMeta) =>
-    engineLabel(meta, meta.channel === 'main' ? mainBehind : undefined);
+    engineLabel(meta, meta.channel === 'master' ? masterBehind : undefined);
 
   return (
     <div className="app">

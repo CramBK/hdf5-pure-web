@@ -36,19 +36,19 @@ install: image
     {{ run }} pnpm install --frozen-lockfile
 
 # Build both WASM engines from the hdf5-pure versions pinned in Cargo.lock
-engines: engine-release engine-main
+engines: engine-release engine-master
 
 engine-release: image
     {{ run }} scripts/build-engine.sh release
 
-engine-main: image
-    {{ run }} scripts/build-engine.sh main
+engine-master: image
+    {{ run }} scripts/build-engine.sh master
 
-# Build the main engine from the local hdf5-pure checkout instead
+# Build the master engine from the local hdf5-pure checkout instead
 engine-local: image
-    {{ base }} -v {{ quote(hdf5_pure_dir) }}:/hdf5-pure:ro {{ image }} scripts/build-engine.sh main /hdf5-pure
+    {{ base }} -v {{ quote(hdf5_pure_dir) }}:/hdf5-pure:ro {{ image }} scripts/build-engine.sh master /hdf5-pure
 
-# Move the pinned hdf5-pure release and main commit in Cargo.lock to the newest
+# Move the pinned hdf5-pure release and master commit in Cargo.lock to the newest
 update-hdf5-pure: image
     {{ run }} cargo update -p https://github.com/rust-lang/crates.io-index#hdf5-pure -p https://github.com/hdf5-pure/hdf5-pure#hdf5-pure
 

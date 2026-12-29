@@ -11,7 +11,7 @@ crate-type = ["cdylib"]
 [features]
 default = ["release"]
 release = ["dep:hdf5-pure"]
-# Build against hdf5-pure's main branch, with `--no-default-features` (see src/compat.rs).
+# Build against hdf5-pure's master branch, with `--no-default-features` (see src/compat.rs).
 next = ["dep:hdf5-pure-next"]
 
 [dependencies]
