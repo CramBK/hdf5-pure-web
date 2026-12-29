@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build one WASM engine into public/engines/<channel>/ and record it in manifest.json.
 #   build-engine.sh release            # the hdf5-pure release pinned in Cargo.lock
-#   build-engine.sh main               # the hdf5-pure main commit pinned in Cargo.lock
-#   build-engine.sh main <path>        # hdf5-pure from a local checkout instead
+#   build-engine.sh master               # the hdf5-pure master commit pinned in Cargo.lock
+#   build-engine.sh master <path>        # hdf5-pure from a local checkout instead
 set -euo pipefail
 
-channel="${1:?usage: build-engine.sh <release|main> [hdf5-pure checkout]}"
+channel="${1:?usage: build-engine.sh <release|master> [hdf5-pure checkout]}"
 source="${2:-}"
 out="public/engines/$channel"
 manifest="public/engines/manifest.json"
@@ -17,7 +17,7 @@ metadata_args=(--format-version 1 --all-features)
 
 case "$channel" in
   release) source_prefix="registry+" ;;
-  main)
+  master)
     source_prefix="git+"
     cargo_args+=(--no-default-features --features next)
     ;;
@@ -28,7 +28,7 @@ case "$channel" in
 esac
 
 if [[ -n "$source" ]]; then
-  [[ "$channel" == main ]] || { echo "only main builds from a checkout" >&2; exit 1; }
+  [[ "$channel" == master ]] || { echo "only master builds from a checkout" >&2; exit 1; }
   [[ -d "$source" ]] || { echo "no hdf5-pure checkout at $source" >&2; exit 1; }
   patch="patch.\"$git_url\".hdf5-pure.path=\"$source\""
   cargo_args+=(--config "$patch")
@@ -51,7 +51,7 @@ version="$(jq -r .version <<< "$package")"
 if [[ -z "$source" ]]; then
   case "$channel" in
     release) sha="v$version" ;;
-    main) sha="$(jq -r '.source | sub(".*#"; "")' <<< "$package")" ;;
+    master) sha="$(jq -r '.source | sub(".*#"; "")' <<< "$package")" ;;
   esac
 fi
 

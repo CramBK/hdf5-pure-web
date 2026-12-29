@@ -88,8 +88,8 @@ test('switching engines keeps the file open', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('the main engine shows how many commits it is behind', async ({ page }) => {
+test('the master engine shows how many commits it is behind', async ({ page }) => {
   await page.goto('/');
-  const main = page.getByRole('option', { name: /^main @ [0-9a-f]{7} \(3 commits behind\)$/ });
-  await expect(main).toBeAttached();
+  const master = page.getByRole('option', { name: /^master @ [0-9a-f]{7} \(3 commits behind\)$/ });
+  await expect(master).toBeAttached();
 });

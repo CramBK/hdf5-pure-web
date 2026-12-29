@@ -1,4 +1,4 @@
-export const CHANNELS = ['release', 'main'] as const;
+export const CHANNELS = ['release', 'master'] as const;
 export type EngineChannel = (typeof CHANNELS)[number];
 
 export interface EngineMeta {
@@ -23,7 +23,7 @@ export function getEngineBaseUrl(channel: EngineChannel): string {
 
 export function engineLabel(meta: EngineMeta, behind?: number): string {
   if (meta.channel === 'release') return `release ${meta.version}`;
-  const label = `main @ ${meta.sha.slice(0, 7)}`;
+  const label = `master @ ${meta.sha.slice(0, 7)}`;
   if (!behind) return label;
   return `${label} (${behind} commit${behind === 1 ? '' : 's'} behind)`;
 }

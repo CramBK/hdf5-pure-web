@@ -9,7 +9,7 @@ target/
 
 # Generated WASM engine bundles
 public/engines/release/
-public/engines/main/
+public/engines/master/
 public/engines/manifest.json
 public/samples/
 
