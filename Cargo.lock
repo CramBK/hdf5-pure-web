@@ -79,7 +79,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "hdf5-pure-data 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -100,7 +100,7 @@ checksum = "e15c1373e5159ad73338171456b34107bab3a6db8d3598c8f74a5d476b7b0ec9"
 [[package]]
 name = "hdf5-pure-core"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 
 [[package]]
 name = "hdf5-pure-data"
@@ -117,7 +117,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-data"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "hdf5-pure-filter 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -144,7 +144,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-engine"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "hdf5-pure-data 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -169,7 +169,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-filter"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "miniz_oxide",
@@ -188,7 +188,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-format"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "byteorder",
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -208,7 +208,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-fs"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "hdf5-pure-io 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -227,7 +227,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-io"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
 ]
@@ -246,7 +246,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-mat"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "hdf5-pure-engine 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -267,7 +267,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-metadata"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
  "hdf5-pure-filter 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
@@ -286,7 +286,7 @@ dependencies = [
 [[package]]
 name = "hdf5-pure-space"
 version = "0.49.0-rc.3"
-source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#0d68c3b5e0e45479ece0461f3e48818ad426429e"
+source = "git+https://github.com/hdf5-pure/hdf5-pure?branch=master#e00aed88564cdc199bff46ef1f0247660f4a5e70"
 dependencies = [
  "hdf5-pure-core 0.49.0-rc.3 (git+https://github.com/hdf5-pure/hdf5-pure?branch=master)",
 ]
